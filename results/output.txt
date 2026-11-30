@@ -1,0 +1,175 @@
+ЗАДАЧА 7
+Исходная таблица: (30, 13)
+   order_id          client              city  order_date       category   product  qty    price  discount   status  delivery_days         manager promo_code
+0         1    Ivan Petrov            Moscow   2024-01-05   Electronics    laptop     2  75000.0      0.10     paid              3    Ivan Sidorov     SAVE10
+1         2     ivan petrov            moscow  2024-01-05    electronics    LAPTOP    1  72000.0      0.05  shipped              5    Ivan Sidorov   NO_PROMO
+2         3   Anna Smirnova  Saint Petersburg  2024-01-07           Home    chair     3   4500.0      0.00      new              7  Petr Kuznetsov    WELCOME
+3         4    Pavel Ivanov             Kazan  2024-01-10    Electronics   monitor    1  18000.0      0.15     paid              4    Anna Volkova     SAVE10
+4         5  Maria Sokolova       Novosibirsk  2024-01-12         Office      desk    2  12000.0      0.20  shipped              6   Olga Morozova   NO_PROMO
+
+df1:
+    order_id     client_clean        city_clean category_clean product_clean   revenue
+0          1      Ivan Petrov            Moscow    electronics        LAPTOP  135000.0
+1          2      Ivan Petrov            Moscow    electronics        LAPTOP   68400.0
+2          3    Anna Smirnova  Saint Petersburg           home         CHAIR   13500.0
+3          4     Pavel Ivanov             Kazan    electronics       MONITOR   15300.0
+4          5   Maria Sokolova       Novosibirsk         office          DESK   19200.0
+5          6    Sergey Volkov     Yekaterinburg    electronics      KEYBOARD   10000.0
+6          7    Elena Petrova            Moscow           home          SOFA   41250.0
+7          8   Dmitry Smirnov  Saint Petersburg         office       PRINTER   13500.0
+8          9  Olga Kuznetsova             Kazan    electronics        TABLET   57000.0
+9         10    Anna Smirnova  Saint Petersburg    electronics         PHONE   45000.0
+10        11    Anna Smirnova  Saint Petersburg    electronics         PHONE   96000.0
+11        12     Igor Fedorov            Moscow           home          LAMP    7500.0
+
+
+ЗАДАЧА 8
+
+df2 (по убыванию revenue, при равенстве - по возрастанию order_date):
+    order_id  order_date        client_clean   revenue  revenue_rank
+0          1  2024-01-05         Ivan Petrov  135000.0             1
+1         11  2024-02-14       Anna Smirnova   96000.0             2
+2          2  2024-01-05         Ivan Petrov   68400.0             3
+3          9  2024-01-22     Olga Kuznetsova   57000.0             4
+4         14  2024-02-22        Alexey Popov   45500.0             5
+5         10  2024-02-14       Anna Smirnova   45000.0             6
+6         30  2024-04-03       Viktor Osipov   43200.0             7
+7          7  2024-01-18       Elena Petrova   41250.0             8
+8         20  2024-03-10       Maxim Semenov   37400.0             9
+9         25  2024-03-22       Galina Belova   34200.0            10
+10        18  2024-03-05       Andrey Egorov   31500.0            11
+11        24  2024-03-20        Denis Frolov   31500.0            11
+12        22  2024-03-15      Roman Bogdanov   21600.0            12
+13         5  2024-01-12      Maria Sokolova   19200.0            13
+14        17  2024-03-03   Svetlana Novikova   19200.0            13
+15        26  2024-03-25        Oleg Nikitin   17100.0            14
+16        16  2024-03-01     Vladimir Kozlov   15960.0            15
+17         4  2024-01-10        Pavel Ivanov   15300.0            16
+18        15  2024-02-25    Tatiana Lebedeva   15300.0            16
+19        29  2024-04-01   Kristina Komarova   14400.0            17
+20         3  2024-01-07       Anna Smirnova   13500.0            18
+21         8  2024-01-20      Dmitry Smirnov   13500.0            18
+22        28  2024-03-29       Anton Tarasov   10200.0            19
+23         6  2024-01-15       Sergey Volkov   10000.0            20
+24        27  2024-03-27   Veronika Zaitseva   10000.0            20
+25        21  2024-03-12  Ksenia Vinogradova    9450.0            21
+26        23  2024-03-18     Alina Vorobyova    9000.0            22
+27        12  2024-02-16        Igor Fedorov    7500.0            23
+28        19  2024-03-08       Yulia Pavlova    6000.0            24
+29        13  2024-02-20    Natalia Morozova    2250.0            25
+
+
+ЗАДАЧА 9
+
+Тип order_date: datetime64[us]
+    order_id order_date  order_year  order_month  order_quarter order_weekday  is_weekend  delivery_days delivery_date  days_to_month_end
+0          1 2024-01-05        2024            1              1        Friday       False              3    2024-01-08                 26
+1         11 2024-02-14        2024            2              1     Wednesday       False              4    2024-02-18                 15
+2          2 2024-01-05        2024            1              1        Friday       False              5    2024-01-10                 26
+3          9 2024-01-22        2024            1              1        Monday       False              3    2024-01-25                  9
+4         14 2024-02-22        2024            2              1      Thursday       False              3    2024-02-25                  7
+5         10 2024-02-14        2024            2              1     Wednesday       False              2    2024-02-16                 15
+6         30 2024-04-03        2024            4              2     Wednesday       False              7    2024-04-10                 27
+7          7 2024-01-18        2024            1              1      Thursday       False             10    2024-01-28                 13
+8         20 2024-03-10        2024            3              1        Sunday        True              3    2024-03-13                 21
+9         25 2024-03-22        2024            3              1        Friday       False              2    2024-03-24                  9
+10        18 2024-03-05        2024            3              1       Tuesday       False              0    2024-03-05                 26
+11        24 2024-03-20        2024            3              1     Wednesday       False              6    2024-03-26                 11
+
+
+ЗАДАЧА 10
+
+Строки, входящие в группы дублей:
+   order_id   client_clean order_date product_clean   revenue
+1        11  Anna Smirnova 2024-02-14         PHONE   96000.0
+5        10  Anna Smirnova 2024-02-14         PHONE   45000.0
+0         1    Ivan Petrov 2024-01-05        LAPTOP  135000.0
+2         2    Ivan Petrov 2024-01-05        LAPTOP   68400.0
+
+Строк было: 30 | стало: 28
+Оставшиеся строки из групп дублей:
+   order_id   client_clean order_date product_clean   revenue
+0         1    Ivan Petrov 2024-01-05        LAPTOP  135000.0
+8        11  Anna Smirnova 2024-02-14         PHONE   96000.0
+
+
+ЗАДАЧА 11
+    order_id   revenue revenue_segment     status  status_ru promo_code  promo_used
+0          1  135000.0             vip       paid    оплачен     SAVE10        True
+1          3   13500.0            high        new      новый    WELCOME        True
+2          4   15300.0            high       paid    оплачен     SAVE10        True
+3          5   19200.0            high    shipped  отправлен   NO_PROMO       False
+4          6   10000.0            high  cancelled    отменён   NO_PROMO       False
+5          7   41250.0             vip       paid    оплачен      VIP25        True
+6          8   13500.0            high   returned    возврат   NO_PROMO       False
+7          9   57000.0             vip    shipped  отправлен     SAVE10        True
+8         11   96000.0             vip        new      новый   NO_PROMO       False
+9         12    7500.0            high    shipped  отправлен   NO_PROMO       False
+10        13    2250.0          medium       paid    оплачен     SAVE10        True
+11        14   45500.0             vip       paid    оплачен      VIP25        True
+12        15   15300.0            high    shipped  отправлен   NO_PROMO       False
+13        16   15960.0            high        new      новый    WELCOME        True
+14        17   19200.0            high       paid    оплачен     SAVE10        True
+15        18   31500.0             vip  cancelled    отменён   NO_PROMO       False
+16        19    6000.0            high    shipped  отправлен   NO_PROMO       False
+17        20   37400.0             vip       paid    оплачен     PROMO5        True
+18        21    9450.0            high   returned    возврат   NO_PROMO       False
+19        22   21600.0             vip    shipped  отправлен     SAVE10        True
+20        23    9000.0            high        new      новый   NO_PROMO       False
+21        24   31500.0             vip       paid    оплачен      VIP25        True
+22        25   34200.0             vip    shipped  отправлен   NO_PROMO       False
+23        26   17100.0            high       paid    оплачен     SAVE10        True
+24        27   10000.0            high        new      новый    WELCOME        True
+25        28   10200.0            high    shipped  отправлен   NO_PROMO       False
+26        29   14400.0            high       paid    оплачен     SAVE10        True
+27        30   43200.0             vip    shipped  отправлен   NO_PROMO       False
+
+Количество заказов по сегментам:
+revenue_segment
+high      16
+vip       11
+medium     1
+low        0
+Name: count, dtype: int64
+
+
+ЗАДАЧА 12
+    order_id     status   revenue  delivery_days priority           manager_email                      final_comment
+0          1       paid  135000.0              3        A    ivan.sidorov@shop.ru                Ivan Petrov: A, vip
+1          3        new   13500.0              7        B  petr.kuznetsov@shop.ru             Anna Smirnova: B, high
+2          4       paid   15300.0              4        B    anna.volkova@shop.ru              Pavel Ivanov: B, high
+3          5    shipped   19200.0              6        B   olga.morozova@shop.ru            Maria Sokolova: B, high
+4          6  cancelled   10000.0              0  archive    dmitry.orlov@shop.ru       Sergey Volkov: archive, high
+5          7       paid   41250.0             10        B    ivan.sidorov@shop.ru              Elena Petrova: B, vip
+6          8   returned   13500.0              8  archive  petr.kuznetsov@shop.ru      Dmitry Smirnov: archive, high
+7          9    shipped   57000.0              3        A    anna.volkova@shop.ru            Olga Kuznetsova: A, vip
+8         11        new   96000.0              4        B  petr.kuznetsov@shop.ru              Anna Smirnova: B, vip
+9         12    shipped    7500.0              5        B    ivan.sidorov@shop.ru              Igor Fedorov: B, high
+10        13       paid    2250.0              2        C   olga.morozova@shop.ru        Natalia Morozova: C, medium
+11        14       paid   45500.0              3        A    dmitry.orlov@shop.ru               Alexey Popov: A, vip
+12        15    shipped   15300.0              9        B    anna.volkova@shop.ru          Tatiana Lebedeva: B, high
+13        16        new   15960.0              6        B    ivan.sidorov@shop.ru           Vladimir Kozlov: B, high
+14        17       paid   19200.0              4        B  petr.kuznetsov@shop.ru         Svetlana Novikova: B, high
+15        18  cancelled   31500.0              0  archive   olga.morozova@shop.ru        Andrey Egorov: archive, vip
+16        19    shipped    6000.0              7        B    dmitry.orlov@shop.ru             Yulia Pavlova: B, high
+17        20       paid   37400.0              3        A    anna.volkova@shop.ru              Maxim Semenov: A, vip
+18        21   returned    9450.0              8  archive    ivan.sidorov@shop.ru  Ksenia Vinogradova: archive, high
+19        22    shipped   21600.0              5        B  petr.kuznetsov@shop.ru             Roman Bogdanov: B, vip
+20        23        new    9000.0              4        B   olga.morozova@shop.ru           Alina Vorobyova: B, high
+21        24       paid   31500.0              6        B    dmitry.orlov@shop.ru               Denis Frolov: B, vip
+22        25    shipped   34200.0              2        A    anna.volkova@shop.ru              Galina Belova: A, vip
+23        26       paid   17100.0              3        B    ivan.sidorov@shop.ru              Oleg Nikitin: B, high
+24        27        new   10000.0              9        B  petr.kuznetsov@shop.ru         Veronika Zaitseva: B, high
+25        28    shipped   10200.0              4        B   olga.morozova@shop.ru             Anton Tarasov: B, high
+26        29       paid   14400.0              5        B    dmitry.orlov@shop.ru         Kristina Komarova: B, high
+27        30    shipped   43200.0              7        B    anna.volkova@shop.ru              Viktor Osipov: B, vip
+
+Количество заказов по приоритетам:
+priority
+B          18
+A           5
+archive     4
+C           1
+Name: count, dtype: int64
+
+Итог сохранён в orders_final.csv: (28, 33)
